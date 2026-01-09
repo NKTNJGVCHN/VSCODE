@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Addition Fun!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Level Selection Screen -->
+        <div id="level-selection" class="screen">
+            <h1 class="title">Math Addition Fun! 🎉</h1>
+            <p class="subtitle">Choose a level to start practicing!</p>
+            <div class="level-buttons">
+                <button class="level-btn level-1" onclick="startLevel(1)">
+                    <span class="level-number">Level 1</span>
+                    <span class="level-desc">Simple Addition of 1</span>
+                </button>
+                <button class="level-btn level-2" onclick="startLevel(2)">
+                    <span class="level-number">Level 2</span>
+                    <span class="level-desc">Same Numbers (1-9)</span>
+                </button>
+                <button class="level-btn level-3" onclick="startLevel(3)">
+                    <span class="level-number">Level 3</span>
+                    <span class="level-desc">Different Numbers (1-9)</span>
+                </button>
+                <button class="level-btn level-4" onclick="startLevel(4)">
+                    <span class="level-number">Level 4</span>
+                    <span class="level-desc">Mixed (10-19 + 1-9)</span>
+                </button>
+                <button class="level-btn level-5" onclick="startLevel(5)">
+                    <span class="level-number">Level 5</span>
+                    <span class="level-desc">Double Digits (10-19)</span>
+                </button>
+                <button class="level-btn level-6" onclick="startLevel(6)">
+                    <span class="level-number">Level 6</span>
+                    <span class="level-desc">Full Range (1-19)</span>
+                </button>
+            </div>
+            <div class="high-scores">
+                <h2>Your Best Scores</h2>
+                <div id="high-scores-list"></div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <button class="back-btn" onclick="goToLevelSelection()">← Back</button>
+                <div class="level-title" id="current-level-title">Level 1</div>
+                <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()">🔊</button>
+            </div>
+            
+            <div class="name-input-container">
+                <label for="game-name-input" class="name-label">Your Name:</label>
+                <input type="text" class="game-name-input" id="game-name-input" placeholder="Enter your name" oninput="saveNameForCurrentLevel()">
+            </div>
+            
+            <div class="game-info">
+                <div class="info-box">
+                    <span class="info-label">Question:</span>
+                    <span class="info-value" id="question-count">1</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-label">Score:</span>
+                    <span class="info-value" id="current-score">0</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-label">Best:</span>
+                    <span class="info-value" id="best-score">0</span>
+                </div>
+            </div>
+
+            <div class="question-area">
+                <div class="vertical-addition">
+                    <div class="number-row">
+                        <span class="plus-sign">+</span>
+                        <span class="number" id="num1">5</span>
+                    </div>
+                    <div class="number-row">
+                        <span class="plus-sign"></span>
+                        <span class="number" id="num2">5</span>
+                    </div>
+                    <div class="line"></div>
+                    <div class="answer-row">
+                        <span class="plus-sign"></span>
+                        <input type="number" class="answer-input" id="answer-input" placeholder="?" autofocus>
+                    </div>
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="checkAnswer()">Check Answer ✓</button>
+        </div>
+
+        <!-- Message Modal -->
+        <div id="message-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-icon" id="modal-icon">⭐</div>
+                <h2 class="modal-title" id="modal-title">Great Job!</h2>
+                <p class="modal-message" id="modal-message">Excellent! You're a math superstar!</p>
+                <div class="points-earned" id="points-earned">+10 points!</div>
+                <button class="modal-btn" onclick="nextQuestion()">Next Question →</button>
+            </div>
+        </div>
+
+        <!-- High Score Modal -->
+        <div id="high-score-modal" class="modal hidden">
+            <div class="modal-content high-score-content">
+                <div class="modal-icon">🏆</div>
+                <h2 class="modal-title">New High Score!</h2>
+                <p class="modal-message" id="high-score-message">You beat your best score!</p>
+                <button class="modal-btn" onclick="closeHighScoreModal()">Continue →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
